@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the Clip Wrider Option A (Unified Wrider Hardware) icons from icons/icon.svg.
+"""Render the Clip Wrider Option A (Unified Wrider Scanner Hardware) icons from icons/icon.svg.
 
 Uses the same Chrome rasterizer that produced the approved Option A PNGs for the
 sibling Wrider extensions, so edges and glow match the family.
