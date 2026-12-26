@@ -30,9 +30,47 @@ test('no remote calls / eval in source', () => {
     assert.ok(!/\bfetch\s*\(|XMLHttpRequest|eval\s*\(/.test(src), f);
   }
 });
-test('turndown converts table/code/links (if loadable in Node)', { skip: !TurndownService || typeof document === 'undefined' }, () => {
-  const td = new TurndownService({ codeBlockStyle: 'fenced' });
-  const md = td.turndown('<h1>Hi</h1><p>See <a href="https://e.com">docs</a></p>');
-  assert.match(md, /# Hi/);
+// Turndown's browser build needs a DOM, which Node does not provide, so the
+// conversion runs inside headless Chrome/Chromium against the vendored scripts.
+const { spawnSync } = require('node:child_process');
+const os = require('node:os');
+
+function findChrome() {
+  const candidates = [process.env.CHROME_BIN, 'google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'].filter(Boolean);
+  for (const c of candidates) {
+    const res = spawnSync(c, ['--version'], { encoding: 'utf8' });
+    if (!res.error && res.status === 0) return c;
+  }
+  return null;
+}
+
+const chrome = findChrome();
+
+test('turndown converts headings, links, code and GFM tables (headless Chrome)', {
+  skip: !chrome && !process.env.CW_REQUIRE_BROWSER && 'no Chrome/Chromium found',
+}, () => {
+  assert.ok(chrome, 'CW_REQUIRE_BROWSER is set but no Chrome/Chromium was found');
+  const vendor = path.join(__dirname, '..', 'vendor');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'clip-wrider-test-'));
+  const html = '<h1>Hi</h1><p>See <a href="https://e.com">docs</a></p>'
+    + '<pre><code class="language-js">let a = 1;</code></pre>'
+    + '<table><thead><tr><th>a</th><th>b</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table>';
+  const page = path.join(dir, 'test.html');
+  fs.writeFileSync(page, '<html><body>'
+    + '<script src="file://' + path.join(vendor, 'turndown.js') + '"></script>'
+    + '<script src="file://' + path.join(vendor, 'turndown-plugin-gfm.js') + '"></script>'
+    + '<script>const td = new TurndownService({ headingStyle: "atx", codeBlockStyle: "fenced" });'
+    + 'td.use(turndownPluginGfm.gfm);'
+    + 'document.body.setAttribute("data-out", encodeURIComponent(td.turndown(' + JSON.stringify(html) + ')));'
+    + '</script></body></html>');
+  const res = spawnSync(chrome, ['--headless=new', '--no-sandbox', '--disable-gpu', '--allow-file-access-from-files',
+    '--dump-dom', 'file://' + page], { encoding: 'utf8', timeout: 60000 });
+  fs.rmSync(dir, { recursive: true, force: true });
+  const m = /data-out="([^"]*)"/.exec(res.stdout || '');
+  assert.ok(m, 'Chrome did not return converted Markdown: ' + (res.stderr || '').slice(-500));
+  const md = decodeURIComponent(m[1]);
+  assert.match(md, /^# Hi/m);
   assert.match(md, /\[docs\]\(https:\/\/e\.com\)/);
+  assert.match(md, /```js\nlet a = 1;\n```/);
+  assert.match(md, /\| a \| b \|\n\| --- \| --- \|\n\| 1 \| 2 \|/);
 });
