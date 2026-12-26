@@ -112,12 +112,12 @@
     return new Promise(function (resolve) {
       var last = null;
       var box = document.createElement('div');
-      box.style.cssText = 'position:fixed;pointer-events:none;z-index:2147483647;border:2px solid #E11D48;' +
-        'background:rgba(225,29,72,.08);border-radius:4px;transition:all .05s';
+      box.style.cssText = 'position:fixed;pointer-events:none;z-index:2147483647;border:2px solid #ff3131;' +
+        'background:rgba(255,49,49,.10);border-radius:4px;transition:all .05s';
       var tip = document.createElement('div');
       tip.textContent = 'Click to clip this area · Esc to cancel';
       tip.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:2147483647;' +
-        'background:#141821;color:#fff;padding:8px 14px;border-radius:8px;font:14px system-ui;border:1px solid #E11D48';
+        'background:#1f1f1f;color:#f5f5f5;padding:8px 14px;border-radius:8px;font:14px system-ui;border:1px solid #ff3131';
       document.body.append(box, tip);
       function move(e) {
         var el = document.elementFromPoint(e.clientX, e.clientY);

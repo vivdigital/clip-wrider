@@ -1,25 +1,54 @@
-*{box-sizing:border-box}body{width:340px;margin:0;padding:14px;background:#0B0D12;color:#E7EAF0;font:14px/1.45 system-ui,sans-serif}
-.brand{font-size:19px;font-weight:700;letter-spacing:.3px}.brand span{color:#EF4444}
-.scanner{height:6px;margin:10px 0 12px;border-radius:3px;background:#1c1116;overflow:hidden;position:relative}
-.scanner::after{content:"";position:absolute;inset:0;width:38%;border-radius:3px;background:linear-gradient(90deg,transparent,#E11D48,#EF4444,transparent);opacity:.25}
-.scanner.busy::after{opacity:1;animation:sweep .9s ease-in-out infinite alternate}
-@keyframes sweep{from{transform:translateX(-60%)}to{transform:translateX(220%)}}
-@media (prefers-reduced-motion:reduce){.scanner.busy::after{animation:none}}
+/* Clip Wrider — Wrider family Obsidian palette + Wrider Scanner red accent */
+:root {
+  --bg: #121212; --panel: #1a1a1a; --panel-2: #1f1f1f; --panel-hover: #242424;
+  --text: #f5f5f5; --muted: #9a9a9a; --accent: #ff3131;
+  --accent-hover: #e02424; --accent-pressed: #c41c1c;
+  --border: #2e2e2e; --border-strong: #363636;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{width:340px;margin:0;padding:14px;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,sans-serif;text-shadow:none}
+header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.brand{font-size:19px;font-weight:700;letter-spacing:.3px}.brand span{color:var(--accent)}
+/* Signature Wrider Wrider scanner badge (shared with Night Wrider, Phone Wrider, Deal Wrider, QR Wrider, wrider.dev) */
+.wrider-scanner { display: inline-flex; gap: 2px; background: #0a0a10; border: 1px solid #2a0a0c; border-radius: 6px; padding: 3px 4px; flex: none; align-items: center; }
+.wrider-scanner i { width: 5px; height: 8px; border-radius: 2px; background: #3d0608; animation: wrider-scan 1.6s infinite; }
+.wrider-scanner i:nth-child(2) { animation-delay: .12s; }
+.wrider-scanner i:nth-child(3) { animation-delay: .24s; }
+.wrider-scanner i:nth-child(4) { animation-delay: .36s; }
+.wrider-scanner i:nth-child(5) { animation-delay: .48s; }
+.wrider-scanner i:nth-child(6) { animation-delay: .60s; }
+.wrider-scanner i:nth-child(7) { animation-delay: .72s; }
+.wrider-scanner i:nth-child(8) { animation-delay: .84s; }
+.wrider-scanner i:nth-child(9) { animation-delay: .96s; }
+@keyframes wrider-scan {
+  0%, 100% { background: #3d0608; box-shadow: none; }
+  12% { background: #ff2a2a; box-shadow: 0 0 8px 2px rgba(255, 42, 42, .85); }
+  30% { background: #7a0d10; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wrider-scanner i { animation: none; }
+  .wrider-scanner i:nth-child(5) { background: #ff2a2a; box-shadow: 0 0 8px 2px rgba(255, 42, 42, .85); }
+}
 .modes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
-button{background:#141821;color:#E7EAF0;border:1px solid #262c3a;border-radius:8px;padding:8px 6px;cursor:pointer;font:inherit}
-button:hover{border-color:#E11D48}button:focus-visible{outline:2px solid #EF4444;outline-offset:1px}
-.mode.active{background:#E11D48;border-color:#E11D48;color:#fff;font-weight:600}
-.primary{width:100%;background:#E11D48;border-color:#E11D48;color:#fff;font-weight:700;padding:11px;font-size:15px}
-.primary:hover{background:#c91840}
-.status{margin:9px 2px;color:#9aa3b2;font-size:12.5px;min-height:18px}.status.ok{color:#4ade80}.status.err{color:#f87171}
-.opts{display:flex;flex-direction:column;gap:8px;margin:6px 0 12px}
-.opts select,.opts input[type=text]{width:100%;margin-top:4px;background:#141821;color:#E7EAF0;border:1px solid #262c3a;border-radius:8px;padding:7px}
+button{background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 6px;cursor:pointer;font:inherit;text-shadow:none}
+button:hover{background:var(--panel-hover);border-color:var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.mode.active{background:var(--accent);border-color:var(--accent);color:#121212;font-weight:600}
+.mode.active:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.primary{width:100%;background:var(--accent);border-color:var(--accent);color:#121212;font-weight:700;padding:11px;font-size:15px}
+.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.primary:active,.mode.active:active{background:var(--accent-pressed);border-color:var(--accent-pressed)}
+.status{margin:9px 2px;color:var(--muted);font-size:12.5px;min-height:18px}.status.ok{color:#4ade80}.status.err{color:#ff8a8a}
+.opts{display:flex;flex-direction:column;gap:8px;margin:6px 0 12px;color:#d6d6d6}
+.opts select,.opts input[type=text]{width:100%;margin-top:4px;background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px;font:inherit}
 .check{display:flex;gap:8px;align-items:center;cursor:pointer}
+.check input{accent-color:var(--accent)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-#history{margin-top:12px}.hist-head{display:flex;justify-content:space-between;align-items:center;color:#9aa3b2;font-size:12.5px}
+#history{margin-top:12px}.hist-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12.5px}
 #historyList{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
-#historyList li{background:#141821;border:1px solid #262c3a;border-radius:8px;padding:8px}
+#historyList li{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:8px}
 #historyList .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#historyList .m{color:#9aa3b2;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#historyList .m{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #historyList .acts{margin-top:6px;display:flex;gap:6px}#historyList .acts button{padding:4px 10px;font-size:12.5px}
-footer{margin-top:14px;text-align:center;color:#6b7280;font-size:12px}footer a{color:#9aa3b2;text-decoration:none}footer a:hover{color:#EF4444}
+footer{margin-top:14px;text-align:center;color:#7a7a7a;font-size:12px}footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--accent)}

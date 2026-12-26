@@ -23,4 +23,4 @@ No host permissions, no accounts, no analytics, no network calls. Dependencies b
 Vanilla JS, no build step (Wrider family pattern; brief's TS/Vite noted as deviation).
 `npm test` runs unit tests. Load unpacked via `chrome://extensions` → Developer mode.
 
-MIT licensed.
+Apache 2.0 licensed.
