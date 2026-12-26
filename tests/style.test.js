@@ -39,3 +39,22 @@ test('version stays 1.0.0 and README says Apache 2.0', () => {
   assert.ok(/Apache 2\.0/.test(readme));
   assert.ok(!/\bMIT\b/.test(readme));
 });
+
+test('wordmark is the Clip Wrider white + Wrider Scanner red bold sans-serif style', () => {
+  const html = read('popup.html');
+  assert.ok(html.includes('<div class="brand">Clip <span>Wrider</span></div>'), 'wordmark markup');
+  const css = read('popup.css');
+  assert.ok(css.includes('.brand{font-size:19px;font-weight:700;letter-spacing:.3px}.brand span{color:var(--accent)}'), 'wordmark type');
+  assert.ok(/font:14px\/1\.45 system-ui,sans-serif/.test(css), 'sans-serif family');
+  assert.ok(css.includes('--text: #f5f5f5') && css.includes('--accent: #ff3131'));
+});
+
+test('primary and active mode buttons use Phone Wrider muted crimson with white text', () => {
+  const css = read('popup.css');
+  for (const v of ['--cta: #9e1b22', '--cta-hover: #b8252d', '--cta-pressed: #87161c', '--cta-border: #c2353b']) assert.ok(css.includes(v), v);
+  const primary = css.match(/\.primary\{[^}]*\}/)[0];
+  assert.ok(primary.includes('background:var(--cta)') && primary.includes('color:#f5f5f5'), primary);
+  const active = css.match(/\.mode\.active\{[^}]*\}/)[0];
+  assert.ok(active.includes('background:var(--cta)') && active.includes('color:#f5f5f5'), active);
+  assert.ok(!/color:#121212/.test(css.slice(css.indexOf('.mode.active'))), 'no dark text on crimson');
+});

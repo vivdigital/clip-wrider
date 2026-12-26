@@ -3,6 +3,8 @@
   --bg: #121212; --panel: #1a1a1a; --panel-2: #1f1f1f; --panel-hover: #242424;
   --text: #f5f5f5; --muted: #9a9a9a; --accent: #ff3131;
   --accent-hover: #e02424; --accent-pressed: #c41c1c;
+  /* Phone Wrider muted crimson: primary CTA + active mode buttons */
+  --cta: #9e1b22; --cta-hover: #b8252d; --cta-pressed: #87161c; --cta-border: #c2353b;
   --border: #2e2e2e; --border-strong: #363636;
 }
 *{box-sizing:border-box}
@@ -34,11 +36,11 @@ header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 button{background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 6px;cursor:pointer;font:inherit;text-shadow:none}
 button:hover{background:var(--panel-hover);border-color:var(--accent)}
 button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.mode.active{background:var(--accent);border-color:var(--accent);color:#121212;font-weight:600}
-.mode.active:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
-.primary{width:100%;background:var(--accent);border-color:var(--accent);color:#121212;font-weight:700;padding:11px;font-size:15px}
-.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
-.primary:active,.mode.active:active{background:var(--accent-pressed);border-color:var(--accent-pressed)}
+.mode.active{background:var(--cta);border-color:var(--cta-border);color:#f5f5f5;font-weight:600}
+.mode.active:hover{background:var(--cta-hover);border-color:var(--cta-border)}
+.primary{width:100%;background:var(--cta);border-color:var(--cta-border);color:#f5f5f5;font-weight:700;padding:11px;font-size:15px}
+.primary:hover{background:var(--cta-hover);border-color:var(--cta-border)}
+.primary:active,.mode.active:active{background:var(--cta-pressed);border-color:var(--cta-border)}
 .status{margin:9px 2px;color:var(--muted);font-size:12.5px;min-height:18px}.status.ok{color:#4ade80}.status.err{color:#ff8a8a}
 .opts{display:flex;flex-direction:column;gap:8px;margin:6px 0 12px;color:#d6d6d6}
 .opts select,.opts input[type=text]{width:100%;margin-top:4px;background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px;font:inherit}
