@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <div class="brand">Clip <span>Wrider</span></div>
+  <div class="scanner" id="scanner" aria-hidden="true"></div>
+</header>
+<div class="modes" role="tablist" aria-label="Clip mode">
+  <button data-mode="article" class="mode active">Article</button>
+  <button data-mode="selection" class="mode" id="modeSelection">Selection</button>
+  <button data-mode="full" class="mode">Full Page</button>
+  <button data-mode="picker" class="mode">Pick Area</button>
+</div>
+<button id="clipBtn" class="primary">Copy as Markdown</button>
+<div id="status" class="status" role="status">Ready · Alt+Shift+C anywhere</div>
+<section class="opts">
+  <label>Prompt wrapper
+    <select id="promptPreset">
+      <option value="none">None</option>
+      <option value="summarize">Summarize key points</option>
+      <option value="facts">Extract facts &amp; numbers</option>
+      <option value="custom">Custom…</option>
+    </select>
+  </label>
+  <input id="customPrompt" type="text" placeholder="Custom prompt line" hidden>
+  <label class="check"><input type="checkbox" id="optMetadata" checked> Include title/source header</label>
+  <label class="check"><input type="checkbox" id="optFrontmatter"> YAML frontmatter (download)</label>
+  <label class="check"><input type="checkbox" id="optStripLinks"> Strip links</label>
+  <label class="check"><input type="checkbox" id="optStripImages"> Strip images</label>
+</section>
+<div class="row">
+  <button id="downloadBtn">Download .md</button>
+  <button id="historyBtn">History</button>
+</div>
+<section id="history" hidden>
+  <div class="hist-head"><span>Last clips</span><button id="clearHistory">Clear all</button></div>
+  <ul id="historyList"></ul>
+</section>
+<footer><a href="https://wrider.dev" target="_blank" rel="noopener">wrider.dev</a> · 100% local</footer>
+<script src="shared.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

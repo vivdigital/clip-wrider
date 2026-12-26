@@ -1,0 +1,25 @@
+*{box-sizing:border-box}body{width:340px;margin:0;padding:14px;background:#0B0D12;color:#E7EAF0;font:14px/1.45 system-ui,sans-serif}
+.brand{font-size:19px;font-weight:700;letter-spacing:.3px}.brand span{color:#EF4444}
+.scanner{height:6px;margin:10px 0 12px;border-radius:3px;background:#1c1116;overflow:hidden;position:relative}
+.scanner::after{content:"";position:absolute;inset:0;width:38%;border-radius:3px;background:linear-gradient(90deg,transparent,#E11D48,#EF4444,transparent);opacity:.25}
+.scanner.busy::after{opacity:1;animation:sweep .9s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:translateX(-60%)}to{transform:translateX(220%)}}
+@media (prefers-reduced-motion:reduce){.scanner.busy::after{animation:none}}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+button{background:#141821;color:#E7EAF0;border:1px solid #262c3a;border-radius:8px;padding:8px 6px;cursor:pointer;font:inherit}
+button:hover{border-color:#E11D48}button:focus-visible{outline:2px solid #EF4444;outline-offset:1px}
+.mode.active{background:#E11D48;border-color:#E11D48;color:#fff;font-weight:600}
+.primary{width:100%;background:#E11D48;border-color:#E11D48;color:#fff;font-weight:700;padding:11px;font-size:15px}
+.primary:hover{background:#c91840}
+.status{margin:9px 2px;color:#9aa3b2;font-size:12.5px;min-height:18px}.status.ok{color:#4ade80}.status.err{color:#f87171}
+.opts{display:flex;flex-direction:column;gap:8px;margin:6px 0 12px}
+.opts select,.opts input[type=text]{width:100%;margin-top:4px;background:#141821;color:#E7EAF0;border:1px solid #262c3a;border-radius:8px;padding:7px}
+.check{display:flex;gap:8px;align-items:center;cursor:pointer}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#history{margin-top:12px}.hist-head{display:flex;justify-content:space-between;align-items:center;color:#9aa3b2;font-size:12.5px}
+#historyList{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+#historyList li{background:#141821;border:1px solid #262c3a;border-radius:8px;padding:8px}
+#historyList .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#historyList .m{color:#9aa3b2;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#historyList .acts{margin-top:6px;display:flex;gap:6px}#historyList .acts button{padding:4px 10px;font-size:12.5px}
+footer{margin-top:14px;text-align:center;color:#6b7280;font-size:12px}footer a{color:#9aa3b2;text-decoration:none}footer a:hover{color:#EF4444}
