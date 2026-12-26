@@ -1,0 +1,87 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify tag matches manifest version
+        run: |
+          tag_version="${GITHUB_REF_NAME#v}"
+          manifest_version="$(python3 -c 'import json; print(json.load(open("manifest.json"))["version"])')"
+          if [ "$tag_version" != "$manifest_version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match manifest.json version $manifest_version"
+            exit 1
+          fi
+          echo "Tag $GITHUB_REF_NAME matches manifest.json version $manifest_version"
+      - name: Unit tests
+        env:
+          CW_REQUIRE_BROWSER: "1"
+        run: |
+          npm test 2>&1 | tee test-output.txt
+          if grep -Eq '^(ℹ|#) skipped [1-9]' test-output.txt; then
+            echo "::error::Some tests were skipped"
+            exit 1
+          fi
+      - name: Validate manifest and icons
+        run: python3 tools/validate_extension.py
+      - name: Build zip
+        run: python3 tools/pack.py
+      - name: Verify zip contents
+        run: |
+          python3 - <<'PY'
+          import json, zipfile
+          needed = {
+              "manifest.json", "background.js", "popup.html", "popup.js", "popup.css",
+              "shared.js", "extract.js",
+              "vendor/readability.js", "vendor/turndown.js", "vendor/turndown-plugin-gfm.js",
+              "icons/icon16.png", "icons/icon32.png", "icons/icon48.png", "icons/icon128.png",
+          }
+          with zipfile.ZipFile("clip-wrider.zip") as zf:
+              names = set(zf.namelist())
+              bad = zf.testzip()
+              version = json.loads(zf.read("manifest.json"))["version"]
+          missing = needed - names
+          if missing:
+              raise SystemExit(f"zip missing {sorted(missing)}")
+          if bad:
+              raise SystemExit(f"zip CRC error in {bad}")
+          print("zip contains", len(names), "files, manifest version", version)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clip-wrider
+          path: clip-wrider.zip
+
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: clip-wrider
+          path: dist
+      - name: Verify downloaded zip
+        run: |
+          test -f dist/clip-wrider.zip
+          python3 -c 'import json, zipfile; z = zipfile.ZipFile("dist/clip-wrider.zip"); assert z.testzip() is None; print("zip manifest version", json.loads(z.read("manifest.json"))["version"])'
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$GITHUB_REF_NAME" dist/clip-wrider.zip --generate-notes --verify-tag
