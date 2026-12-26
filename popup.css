@@ -12,7 +12,7 @@
 body{width:340px;margin:0;padding:14px;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,sans-serif;text-shadow:none}
 header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .brand{font-size:19px;font-weight:700;letter-spacing:.3px}.brand span{color:var(--accent);font-style:italic}
-/* Signature Wrider Scanner badge (shared with Night Wrider, Phone Wrider, Deal Wrider, QR Wrider, wrider.dev) */
+/* Signature Wrider Scanner badge (shared with Dark Wrider, Phone Wrider, Deal Wrider, QR Wrider, wrider.dev) */
 .wrider-scanner { display: inline-flex; gap: 2px; background: #0a0a0c; border: 1px solid #2b1013; border-radius: 6px; padding: 3px 4px; flex: none; align-items: center; }
 .wrider-scanner i { width: 5px; height: 8px; border-radius: 2px; background: #2e0a0d; animation: wrider-scan 1.6s infinite; }
 .wrider-scanner i:nth-child(2) { animation-delay: .12s; }
