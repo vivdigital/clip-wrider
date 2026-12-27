@@ -178,4 +178,9 @@ $('clearHistory').onclick = async () => { await chrome.storage.local.set({ histo
       setStatus('Selection detected — ready to clip it.');
     }
   } catch (e) { /* restricted page; status set on clip attempt */ }
+  // Gentle review invitation: counts this open as one genuine use and shows
+  // the prompt only after 3+ days and 5+ uses (never again once dismissed or rated).
+  if (typeof WriderReviewPrompt !== "undefined") {
+    WriderReviewPrompt.maybeShow({ extensionName: "Clip Wrider", requireStoreInstall: true }).catch(() => {});
+  }
 })();
