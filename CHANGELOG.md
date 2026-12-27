@@ -1,4 +1,6 @@
 # Changelog
+## 1.0.4 — 2026-12-27
+- Added a gentle, optional review invitation at the bottom of the popup: "Enjoying Clip Wrider? Help others find it" with a muted crimson Rate button (opens the Chrome Web Store reviews page in a new tab) and a dismiss button. It appears only after at least 3 days and 5 uses, never on first launch, never blocks any feature, and never appears again once dismissed or once Rate is clicked. No new permissions; the counts stay in local storage. Shown only when installed from the Chrome Web Store, so unpacked copies never link to a missing listing.
 ## 1.0.3 — 2026-12-27
 - High-contrast v2 16px and 32px toolbar icons from Lumen: solid white silhouettes with vivid Wrider Red scanner bars and a thin dark outline, so the icon stands out on black, dark, and light Chrome toolbars. The 48px and 128px dark-tile badges are unchanged.
 ## 1.0.2 — 2026-12-26

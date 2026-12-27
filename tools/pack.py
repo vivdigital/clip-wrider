@@ -10,6 +10,7 @@ INCLUDE = [
     "background.js",
     "popup.html",
     "popup.js",
+    "review-prompt.js",
     "popup.css",
     "shared.js",
     "extract.js",
