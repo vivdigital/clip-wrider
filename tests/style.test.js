@@ -33,8 +33,8 @@ test('no text-shadow in extension UI', () => {
   }
 });
 
-test('version stays 1.0.2 and README says Apache 2.0', () => {
-  assert.strictEqual(JSON.parse(read('manifest.json')).version, '1.0.2');
+test('version stays 1.0.3 and README says Apache 2.0', () => {
+  assert.strictEqual(JSON.parse(read('manifest.json')).version, '1.0.3');
   const readme = read('README.md');
   assert.ok(/Apache 2\.0/.test(readme));
   assert.ok(!/\bMIT\b/.test(readme));
