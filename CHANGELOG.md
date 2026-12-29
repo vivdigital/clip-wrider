@@ -1,4 +1,6 @@
 # Changelog
+## 1.0.5 — 2026-12-29
+- Brighter, larger toolbar icons in Wrider crimson. The 16, 32, 48 and 128px icons are now bright crimson shapes with large white glyphs, replacing the dark-tile badges. No behavior or permission changes.
 ## 1.0.4 — 2026-12-27
 - Added a gentle, optional review invitation at the bottom of the popup: "Enjoying Clip Wrider? Help others find it" with a muted crimson Rate button (opens the Chrome Web Store reviews page in a new tab) and a dismiss button. It appears only after at least 3 days and 5 uses, never on first launch, never blocks any feature, and never appears again once dismissed or once Rate is clicked. No new permissions; the counts stay in local storage. Shown only when installed from the Chrome Web Store, so unpacked copies never link to a missing listing.
 ## 1.0.3 — 2026-12-27
