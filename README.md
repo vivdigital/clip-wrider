@@ -16,8 +16,10 @@ Part of the Wrider family — https://wrider.dev
 
 ## Privacy
 100% local. Permissions: `activeTab`, `scripting`, `clipboardWrite`, `storage`, `contextMenus`, and `offscreen` (used to copy on http pages).
-No host permissions, no accounts, no analytics, no network calls. Dependencies bundled in `vendor/`
+No host permissions, no accounts, no analytics. Clipping makes no network calls. Dependencies bundled in `vendor/`
 (@mozilla/readability, turndown, turndown-plugin-gfm — licenses preserved there).
+
+If you choose **Report a problem**, Clip Wrider opens a prefilled GitHub issue containing your note, the extension name, its version and your browser. The extension does not add page URLs, page content or browsing history. Nothing is opened until you press Send, and the issue is published only when you submit it on GitHub. GitHub handles the visit under its own privacy policy. See the [Wrider Privacy Policy](https://wrider.dev/privacy/).
 
 ## Develop
 Vanilla JS, no build step (Wrider family pattern; brief's TS/Vite noted as deviation).
