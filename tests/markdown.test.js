@@ -20,7 +20,7 @@ test('manifest minimal permissions, no host permissions', () => {
   const m = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'manifest.json'), 'utf8'));
   assert.strictEqual(m.manifest_version, 3);
   assert.deepStrictEqual([...m.permissions].sort(),
-    ['activeTab', 'clipboardWrite', 'contextMenus', 'scripting', 'storage']);
+    ['activeTab', 'clipboardWrite', 'contextMenus', 'offscreen', 'scripting', 'storage']);
   assert.ok(!m.host_permissions, 'no host_permissions');
   assert.strictEqual(m.commands['clip-markdown'].suggested_key.default, 'Alt+Shift+C');
 });

@@ -15,7 +15,7 @@ Part of the Wrider family — https://wrider.dev
 - Right-click: "Clip page as Markdown" / "Clip selection as Markdown"
 
 ## Privacy
-100% local. Permissions: `activeTab`, `scripting`, `clipboardWrite`, `storage`, `contextMenus` only.
+100% local. Permissions: `activeTab`, `scripting`, `clipboardWrite`, `storage`, `contextMenus`, and `offscreen` (used to copy on http pages).
 No host permissions, no accounts, no analytics, no network calls. Dependencies bundled in `vendor/`
 (@mozilla/readability, turndown, turndown-plugin-gfm — licenses preserved there).
 

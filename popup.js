@@ -56,17 +56,27 @@ async function runExtract(tab, m) {
     setTimeout(() => window.close(), 350);
     return null;
   }
+  const settings = currentSettings();
   const [{ result }] = await chrome.scripting.executeScript({
     target: { tabId: tab.id },
-    func: (mm) => window.__clipWriderExtract(mm),
-    args: [m]
+    func: (mm, opts) => window.__clipWriderExtract(mm, opts),
+    args: [m, { stripLinks: !!settings.stripLinks }]
   });
   return result;
 }
-function buildOutput(clip, settings, forDownload) {
-  let body = clip.markdown;
+async function markdownFor(tabId, clip, settings) {
+  if (!settings.stripLinks || !clip.html) return clip.markdown;
+  await inject(tabId);
+  const [{ result }] = await chrome.scripting.executeScript({
+    target: { tabId },
+    func: (html, opts) => window.__clipWriderToMarkdown(html, opts),
+    args: [clip.html, { stripLinks: true }]
+  });
+  return result;
+}
+function buildOutput(clip, settings, forDownload, bodyOverride) {
+  let body = bodyOverride != null ? bodyOverride : clip.markdown;
   if (settings.stripImages) body = S.stripImages(body);
-  if (settings.stripLinks) body = S.stripLinks(body);
   body = S.cleanMarkdown(body);
   return S.assemble(clip.meta, body, {
     promptPreset: settings.promptPreset, customPrompt: settings.customPrompt,
@@ -93,13 +103,15 @@ async function doClip(downloadOnly) {
     if (!result || !result.markdown) { if (mode !== 'picker') setStatus('Nothing readable found on this page.', 'err'); return; }
     const clip = {
       meta: { title: result.title, url: result.url, clippedAt: new Date().toISOString() },
-      markdown: result.markdown
+      markdown: result.markdown,
+      html: result.html || ''
     };
     lastClip = clip;
     const settings = currentSettings();
-    if (downloadOnly) { download(clip, buildOutput(clip, settings, true)); }
+    const body = await markdownFor(tab.id, clip, settings);
+    if (downloadOnly) { download(clip, buildOutput(clip, settings, true, body)); }
     else {
-      const output = buildOutput(clip, settings, false);
+      const output = buildOutput(clip, settings, false, body);
       await navigator.clipboard.writeText(output);
       await saveHistory(clip, output);
       const st = S.stats(output);
@@ -144,13 +156,18 @@ document.querySelectorAll('.mode').forEach((b) => {
     document.querySelectorAll('.mode').forEach((x) => x.classList.remove('active'));
     b.classList.add('active');
     mode = b.dataset.mode;
+    lastClip = null;
     $('clipBtn').textContent = mode === 'picker' ? 'Pick area to clip' : 'Copy as Markdown';
   };
 });
 $('clipBtn').onclick = () => doClip(false);
 $('downloadBtn').onclick = async () => {
-  if (lastClip) download(lastClip, buildOutput(lastClip, currentSettings(), true));
-  else await doClip(true);
+  if (lastClip) {
+    const settings = currentSettings();
+    const tab = await activeTab();
+    const body = tab ? await markdownFor(tab.id, lastClip, settings) : lastClip.markdown;
+    download(lastClip, buildOutput(lastClip, settings, true, body));
+  } else await doClip(true);
 };
 $('historyBtn').onclick = async () => {
   const h = $('history');

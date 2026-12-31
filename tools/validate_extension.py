@@ -22,7 +22,7 @@ REQUIRED = [
     "icons/icon48.png",
     "icons/icon128.png",
 ]
-ALLOWED_PERMS = {"activeTab", "scripting", "clipboardWrite", "storage", "contextMenus"}
+ALLOWED_PERMS = {"activeTab", "scripting", "clipboardWrite", "storage", "contextMenus", "offscreen"}
 
 
 def png_size(path):
