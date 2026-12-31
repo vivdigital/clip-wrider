@@ -1,4 +1,6 @@
 # Changelog
+## 1.1.1 — 2026-12-31
+- Added a Report a problem link at the bottom that opens a prefilled GitHub issue for you to review and submit.
 ## 1.1.0 — 2026-12-31
 - Selection clips keep the text you selected, including lines that name a social network and blocks whose class contains "share". Elsewhere, share widgets are removed only when the class or id is a share control, or the text is a whole share label such as "Share on X".
 - Shortcut, right-click, and picker clips copy through an offscreen document, so http pages copy as well as https pages. The toolbar badge shows OK or ! for success or failure.
