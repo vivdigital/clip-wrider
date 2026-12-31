@@ -1,4 +1,13 @@
 # Changelog
+## 1.1.0 — 2026-12-31
+- Selection clips keep the text you selected, including lines that name a social network and blocks whose class contains "share". Elsewhere, share widgets are removed only when the class or id is a share control, or the text is a whole share label such as "Share on X".
+- Shortcut, right-click, and picker clips copy through an offscreen document, so http pages copy as well as https pages. The toolbar badge shows OK or ! for success or failure.
+- Strip links drops links while converting to Markdown, so images stay images and links with parentheses stay intact.
+- Fenced code blocks keep lone # lines and repeated blank lines.
+- Pick Area selects the parent table or code block when you click a cell or a code token. Up arrow widens the selection and Down arrow narrows it.
+- Download after changing clip mode saves the new mode instead of the earlier clip.
+- Links keep ?ref= parameters. YAML titles escape backslashes. Downloaded filenames keep non-Latin letters.
+- Adds the offscreen permission for clipboard writes. No host permissions and no network calls.
 ## 1.0.5 — 2026-12-29
 - Brighter, larger toolbar icons in Wrider crimson. The 16, 32, 48 and 128px icons are now bright crimson shapes with large white glyphs, replacing the dark-tile badges. No behavior or permission changes.
 ## 1.0.4 — 2026-12-27

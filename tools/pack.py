@@ -14,6 +14,8 @@ INCLUDE = [
     "popup.css",
     "shared.js",
     "extract.js",
+    "offscreen.html",
+    "offscreen.js",
     "vendor/readability.js",
     "vendor/turndown.js",
     "vendor/turndown-plugin-gfm.js",
